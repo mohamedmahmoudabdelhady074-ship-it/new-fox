@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نيو فوكس | New-Fox Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0b0c;
+      --bg-card: #151518;
+      --bg-card-2: #1d1d22;
+      --gold: #d4af37;
+      --gold-light: #f3d26b;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --text-main: #f7f4eb;
+      --text-muted: #b5ae99;
+      --danger: #e05252;
+      --danger-bg: rgba(224, 82, 82, 0.14);
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #1b1608 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: rgba(14, 14, 17, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand h1 { font-size: 1.25rem; color: var(--gold-light); line-height: 1.2; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    button, input, label.file-btn { font-family: 'Cairo', sans-serif; }
+
+    .btn, .file-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #111; }
+    .btn-gold:hover { filter: brightness(1.07); }
+
+    .btn-outline, .file-btn {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover, .file-btn:hover { background: var(--gold-dim); }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: #ff8b8b;
+      border: 1px solid rgba(224, 82, 82, 0.35);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .container { max-width: 1100px; margin: 24px auto 0; padding: 0 18px; }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.13), rgba(21, 21, 24, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero h2 { font-size: 1.45rem; color: var(--gold-light); margin-bottom: 6px; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .product-img-box {
+      width: 100%;
+      height: 190px;
+      background: #101013;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-img-placeholder {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      opacity: 0.75;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .card h3 { font-size: 1.05rem; color: var(--text-main); margin-top: 8px; }
+    .specs { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px dashed rgba(212, 175, 55, 0.2);
+      padding-top: 12px;
+    }
+
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold-light); }
+
+    .stock-pill {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      background: rgba(56, 183, 120, 0.15);
+      color: #6ce5a8;
+    }
+
+    /* Admin Panel */
+    #adminPanel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 26px;
+    }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-header h2 { color: var(--gold-light); font-size: 1.25rem; }
+
+    .low-stock-box {
+      background: var(--danger-bg);
+      border: 1px solid rgba(224, 82, 82, 0.5);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .low-stock-box h3 { color: #ff9c9c; font-size: 0.98rem; margin-bottom: 6px; }
+    .low-stock-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .low-badge {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(224, 82, 82, 0.45);
+      color: #ffd0d0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .add-form {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; color: var(--text-muted); }
+
+    .field input {
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .admin-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-item-left { display: flex; align-items: center; gap: 12px; }
+
+    .admin-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #101013;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .admin-item-info strong { color: var(--gold-light); display: block; font-size: 1rem; }
+    .admin-item-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    .qty-val { min-width: 24px; text-align: center; font-weight: 800; color: var(--gold-light); }
+
+    .price-edit-input {
+      width: 85px;
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .hidden-file { display: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .modal h3 { color: var(--gold-light); margin-bottom: 10px; }
+    .modal p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+    .modal input {
+      width: 100%;
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold-light);
+      color: #111;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      z-index: 80;
+      display: none;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">NF</div>
+        <div>
+          <h1>نيو فوكس | New-Fox</h1>
+          <p>إكسسوارات الموبايل والشحن السريع</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a id="generalWaBtn" class="btn btn-outline" target="_blank" rel="noopener">تواصل واتساب</a>
+        <button id="toggleAdminBtn" class="btn btn-gold" type="button">إدارة المخزون</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>أهلاً بك في نيو فوكس (New-Fox)</h2>
+        <p>شواحن سريعة، كابلات بيانات أصلية، وسماعات بجودة عالية — اطلب مباشرة عبر واتساب.</p>
+      </div>
+      <div class="field" style="min-width: 150px;">
+        <label for="lowStockThreshold">حد تنبيه نقص الكمية (أقل من)</label>
+        <input id="lowStockThreshold" type="number" min="1" value="3" />
+      </div>
+    </section>
+
+    <div id="syncStatus" class="status-bar">جاري المزامنة مع قاعدة البيانات...</div>
+
+    <!-- لوحة الإدارة الخاصة بك -->
+    <section id="adminPanel">
+      <div class="admin-header">
+        <div>
+          <h2>لوحة إدارة المخزون والأسعار والصور</h2>
+          <small style="color: var(--text-muted);">اختر الصورة من استوديو الفون أو اللابتوب مباشرة بدون روابط</small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="changePinBtn" class="btn btn-outline btn-sm" type="button">تغيير كلمة السر</button>
+          <button id="closeAdminBtn" class="btn btn-danger btn-sm" type="button">إغلاق اللوحة</button>
+        </div>
+      </div>
+
+      <!-- تنبيه النواقص -->
+      <div id="lowStockBox" class="low-stock-box" style="display:none;">
+        <h3>تنبيه: منتجات قربت تخلص أو نفدت كميتها!</h3>
+        <div id="lowStockList" class="low-stock-list"></div>
+      </div>
+
+      <!-- إضافة منتج جديد -->
+      <form id="addProductForm" class="add-form">
+        <div class="field">
+          <label>اسم المنتج</label>
+          <input id="pName" type="text" placeholder="مثال: شاحن FOX-18 Type-C" required />
+        </div>
+        <div class="field">
+          <label>الفئة</label>
+          <input id="pCategory" type="text" placeholder="شواحن / كابلات / سماعات" required />
+        </div>
+        <div class="field">
+          <label>المواصفات المختصرة</label>
+          <input id="pSpecs" type="text" placeholder="20W، حماية من زيادة التيار" />
+        </div>
+        <div class="field">
+          <label>السعر (ج.م)</label>
+          <input id="pPrice" type="number" min="1" step="0.5" placeholder="150" required />
+        </div>
+        <div class="field">
+          <label>الكمية المتاحة</label>
+          <input id="pQty" type="number" min="0" value="5" required />
+        </div>
+        <div class="field">
+          <label>صورة المنتج (اختياري)</label>
+          <label class="file-btn btn-sm" for="pImageFile" id="pImageLabel">اختر صورة من الجهاز</label>
+          <input id="pImageFile" class="hidden-file" type="file" accept="image/*" />
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="submit" class="btn btn-gold">+ إضافة منتج</button>
+        </div>
+      </form>
+
+      <!-- قائمة إدارة المنتجات -->
+      <div id="adminProductsList"></div>
+    </section>
+
+    <!-- عرض المنتجات للزبائن -->
+    <section id="storeGrid" class="grid"></section>
+  </main>
+
+  <!-- نافذة كلمة السر -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">دخول لوحة الإدارة</h3>
+      <p id="modalDesc">أدخل كلمة السر الخاصة بك لفتح إدارة الكميات والأسعار.</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="كلمة السر" />
+      <div class="modal-actions">
+        <button id="cancelModalBtn" class="btn btn-outline btn-sm" type="button">إلغاء</button>
+        <button id="confirmModalBtn" class="btn btn-gold btn-sm" type="button">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getDatabase, ref, onValue, set, push, update, remove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const DATABASE_URL = "https://new-fox-56ec8-default-rtdb.firebaseio.com/";
+    const WHATSAPP_NUMBER = "201281944904";
+
+    const DEFAULT_PRODUCTS = [
+      { name: "شاحن سريع FOX-18 (20W)", category: "شواحن", specs: "متوفر Type-C / Micro، حماية من زيادة التيار", price: 180, qty: 8, image: "" },
+      { name: "شاحن سريع FOX-4 (3.4A)", category: "شواحن", specs: "متوفر Type-C / Micro، شحن سريع وحماية كاملة", price: 130, qty: 6, image: "" },
+      { name: "كابل FOX-06 (3.1A Micro)", category: "كابلات", specs: "طول 100 سم، Quick Charge 3.0", price: 75, qty: 10, image: "" },
+      { name: "كابل FOX-05 (3A Type-C)", category: "كابلات", specs: "1000 مم، مضاد للثني والتشابك، QC 3.0", price: 90, qty: 4, image: "" },
+      { name: "كابل بيانات FOX-19 (6A Type-C)", category: "كابلات", specs: "خامة مجدولة، 1 متر، Quick Charge 3.0", price: 110, qty: 2, image: "" },
+      { name: "كابل بيانات 6A TPE", category: "كابلات", specs: "خامة TPE، 1 متر، Quick Charge 3.0", price: 85, qty: 5, image: "" },
+      { name: "سماعة Blue Spectrum F-23 Bass", category: "سماعات", specs: "تحكم ذكي، صوت عالي الدقة وبيز قوي", price: 220, qty: 3, image: "" }
+    ];
+
+    const app = initializeApp({ databaseURL: DATABASE_URL });
+    const db = getDatabase(app);
+    const productsRef = ref(db, "newFoxStore/products");
+    const settingsRef = ref(db, "newFoxStore/settings");
+
+    let products = [];
+    let adminPin = "1234";
+    let isAdminUnlocked = false;
+    let modalMode = "login";
+    let seededOnce = false;
+    let newProductImageData = "";
+
+    const storeGrid = document.getElementById("storeGrid");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminProductsList = document.getElementById("adminProductsList");
+    const lowStockBox = document.getElementById("lowStockBox");
+    const lowStockList = document.getElementById("lowStockList");
+    const syncStatus = document.getElementById("syncStatus");
+    const thresholdInput = document.getElementById("lowStockThreshold");
+    const generalWaBtn = document.getElementById("generalWaBtn");
+
+    generalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("أهلاً نيو فوكس، أريد الاستفسار عن المنتجات المتاحة.")}`;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.style.display = "none"; }, 2500);
+    }
+
+    // ضغط الصورة تلقائياً لتعمل بسرعة فائقة على الموبايل وتُحفظ في Firebase بسهولة
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_SIZE = 650;
+            let width = img.width;
+            let height = img.height;
+            if (width > height && width > MAX_SIZE) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            } else if (height > MAX_SIZE) {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("pImageFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("pImageLabel").textContent = "جاري تجهيز الصورة...";
+      try {
+        newProductImageData = await compressImage(file);
+        document.getElementById("pImageLabel").textContent = "تم اختيار الصورة ✓";
+      } catch {
+        showToast("تعذر قراءة الصورة");
+        document.getElementById("pImageLabel").textContent = "اختر صورة من الجهاز";
+      }
+    });
+
+    function waLinkForProduct(p) {
+      const msg = `مرحباً نيو فوكس (New-Fox)، أريد طلب المنتج: ${p.name} بسعر ${p.price} ج.م.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderStore() {
+      storeGrid.innerHTML = "";
+      const visibleProducts = products.filter(p => Number(p.qty) > 0);
+
+      if (visibleProducts.length === 0) {
+        storeGrid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px;">لا توجد منتجات متاحة حالياً في المخزون.</p>`;
+        return;
+      }
+
+      visibleProducts.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgHtml = p.image
+          ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+          : `<div class="no-img-placeholder">NEW-FOX</div>`;
+
+        card.innerHTML = `
+          <div class="product-img-box">${imgHtml}</div>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <span class="tag">${p.category || "إكسسوار"}</span>
+                <span class="stock-pill">متاح (${p.qty})</span>
+              </div>
+              <h3>${p.name}</h3>
+              <p class="specs">${p.specs || ""}</p>
+            </div>
+            <div class="price-row">
+              <span class="price">${p.price} ج.م</span>
+              <a class="btn btn-gold btn-sm" href="${waLinkForProduct(p)}" target="_blank" rel="noopener">اطلب واتساب</a>
+            </div>
+          </div>
+        `;
+        storeGrid.appendChild(card);
+      });
+    }
+
+    function renderAdmin() {
+      if (!isAdminUnlocked) {
+        adminPanel.style.display = "none";
+        return;
+      }
+      adminPanel.style.display = "block";
+
+      const threshold = Math.max(1, Number(thresholdInput.value) || 3);
+      const lowItems = products.filter(p => Number(p.qty) <= threshold);
+
+      if (lowItems.length > 0) {
+        lowStockBox.style.display = "block";
+        lowStockList.innerHTML = lowItems.map(item => {
+          const stateText = Number(item.qty) === 0 ? "نفدت الكمية!" : `باقي ${item.qty} فقط`;
+          return `<span class="low-badge">${item.name} — <strong>${stateText}</strong></span>`;
+        }).join("");
+      } else {
+        lowStockBox.style.display = "none";
+        lowStockList.innerHTML = "";
+      }
+
+      adminProductsList.innerHTML = "";
+      products.forEach(p => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        const fileInputId = `img-up-${p.id}`;
+        const thumbHtml = p.image
+          ? `<img class="admin-thumb" src="${p.image}" alt="" />`
+          : `<div class="admin-thumb" style="display:grid;place-items:center;color:var(--gold);font-size:0.7rem;font-weight:800;">NF</div>`;
+
+        row.innerHTML = `
+          <div class="admin-item-left">
+            ${thumbHtml}
+            <div class="admin-item-info">
+              <strong>${p.name}</strong>
+              <span>${p.category || ""} ${p.specs ? "• " + p.specs : ""}</span>
+            </div>
+          </div>
+          <div class="admin-controls">
+            <label class="file-btn btn-sm" for="${fileInputId}">تغيير الصورة</label>
+            <input id="${fileInputId}" class="hidden-file" type="file" accept="image/*" />
+            <div class="qty-box">
+              <button class="btn btn-outline btn-sm dec-btn" type="button" title="تقليل الكمية">-</button>
+              <span class="qty-val">${p.qty}</span>
+              <button class="btn btn-outline btn-sm inc-btn" type="button" title="زيادة الكمية">+</button>
+            </div>
+            <input class="price-edit-input" type="number" min="1" step="0.5" value="${p.price}" aria-label="السعر" />
+            <button class="btn btn-gold btn-sm save-price-btn" type="button">حفظ السعر</button>
+            <button class="btn btn-danger btn-sm del-btn" type="button">حذف</button>
+          </div>
+        `;
+
+        row.querySelector(`#${fileInputId}`).addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          showToast("جاري رفع الصورة...");
+          try {
+            const compressed = await compressImage(file);
+            await update(ref(db, `newFoxStore/products/${p.id}`), { image: compressed });
+            showToast("تم تحديث صورة المنتج");
+          } catch {
+            showToast("تعذر رفع الصورة");
+          }
+        });
+
+        const currentQty = Number(p.qty) || 0;
+        row.querySelector(".dec-btn").addEventListener("click", async () => {
+          if (currentQty <= 0) return;
+          await update(ref(db, `newFoxStore/products/${p.id}`), { qty: currentQty - 1 });
+          showToast("تم تقليل الكمية");
+        });
+
+        row.querySelector(".inc-btn").addEventListener("click", async () => {
+          await update(ref(db, `newFoxStore/products/${p.id}`), { qty: currentQty + 1 });
+          showToast("تمت زيادة الكمية");
+        });
+
+        row.querySelector(".save-price-btn").addEventListener("click", async () => {
+          const newPrice = Number(row.querySelector(".price-edit-input").value);
+          if (!newPrice || newPrice <= 0) {
+            showToast("أدخل سعراً صحيحاً");
+            return;
+          }
+          await update(ref(db, `newFoxStore/products/${p.id}`), { price: newPrice });
+          showToast("تم تحديث السعر");
+        });
+
+        row.querySelector(".del-btn").addEventListener("click", async () => {
+          await remove(ref(db, `newFoxStore/products/${p.id}`));
+          showToast("تم حذف المنتج");
+        });
+
+        adminProductsList.appendChild(row);
+      });
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCategory").value.trim();
+      const specs = document.getElementById("pSpecs").value.trim();
+      const price = Number(document.getElementById("pPrice").value);
+      const qty = Math.max(0, Number(document.getElementById("pQty").value));
+
+      if (!name || !price) return;
+      await push(productsRef, { name, category, specs, price, qty, image: newProductImageData });
+      e.target.reset();
+      newProductImageData = "";
+      document.getElementById("pImageLabel").textContent = "اختر صورة من الجهاز";
+      document.getElementById("pQty").value = "5";
+      showToast("تمت إضافة المنتج بنجاح");
+    });
+
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+
+    function openModal(mode) {
+      modalMode = mode;
+      pinInput.value = "";
+      if (mode === "login") {
+        modalTitle.textContent = "دخول لوحة الإدارة";
+        modalDesc.textContent = "أدخل كلمة السر للتحكم في الكميات والأسعار (الافتراضية: 1234).";
+      } else {
+        modalTitle.textContent = "تغيير كلمة السر";
+        modalDesc.textContent = "اكتب كلمة السر الجديدة التي تريد استخدامها من الآن.";
+      }
+      pinModal.classList.add("open");
+      pinInput.focus();
+    }
+
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        adminPanel.style.display = adminPanel.style.display === "none" ? "block" : "none";
+      } else {
+        openModal("login");
+      }
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminPanel.style.display = "none";
+    });
+
+    document.getElementById("changePinBtn").addEventListener("click", () => openModal("changePin"));
+
+    document.getElementById("cancelModalBtn").addEventListener("click", () => {
+      pinModal.classList.remove("open");
+    });
+
+    document.getElementById("confirmModalBtn").addEventListener("click", async () => {
+      const val = pinInput.value.trim();
+      if (modalMode === "login") {
+        if (val === adminPin) {
+          isAdminUnlocked = true;
+          pinModal.classList.remove("open");
+          renderAdmin();
+          showToast("تم فتح لوحة الإدارة");
+        } else {
+          showToast("كلمة السر غير صحيحة");
+        }
+      } else if (modalMode === "changePin") {
+        if (val.length < 3) {
+          showToast("اختر كلمة سر من 3 أحرف أو أرقام على الأقل");
+          return;
+        }
+        adminPin = val;
+        await set(settingsRef, { pin: adminPin });
+        pinModal.classList.remove("open");
+        showToast("تم حفظ كلمة السر الجديدة");
+      }
+    });
+
+    thresholdInput.addEventListener("input", renderAdmin);
+
+    onValue(settingsRef, (snap) => {
+      const data = snap.val();
+      if (data && data.pin) adminPin = String(data.pin);
+    });
+
+    onValue(productsRef, async (snap) => {
+      const data = snap.val();
+      syncStatus.textContent = "متصل بقاعدة البيانات مباشرة • التحديث فوري";
+
+      if (!data && !seededOnce) {
+        seededOnce = true;
+        for (const item of DEFAULT_PRODUCTS) {
+          await push(productsRef, item);
+        }
+        return;
+      }
+
+      products = data
+        ? Object.entries(data).map(([id, val]) => ({ id, ...val }))
+        : [];
+
+      renderStore();
+      renderAdmin();
+    }, (err) => {
+      syncStatus.textContent = "تنبيه: تعذر الاتصال بقاعدة البيانات حالياً";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
